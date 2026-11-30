@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BodyHunter — Cold Case Geospatial Intelligence Dashboard
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-green?logo=leaflet)](https://leafletjs.com/)
+[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
 
-First, run the development server:
+**BodyHunter** is an advanced open-source geospatial and forensic profiling platform designed to model, simulate, and analyze search spaces in unsolved cold cases. 
 
+The primary baseline implementation centers on the **Marta del Castillo** case (Seville, 2009), analyzing judicial statements, telecommunication logs, transport windows, and spatial probability distributions.
+
+---
+
+## 🚀 Key Modules & Implemented Features
+
+### 1. Geographic Profiling Engine (Rossmo Model)
+* **Mathematical Decay Formulation**: Implements Kim Rossmo’s geographic profiling algorithm combining buffer comfort zones ($B$) with distance-decay penalty exponents ($g$).
+* **Forensic Heatmaps**: Generates dynamic probability grids identifying the highest-likelihood disposal zones based on suspect anchors (crime scenes, residences, habitual leisure spots).
+* **Sensitivity Analysis**: Interactive sliders allowing live calibration of buffer thresholds and decay parameters.
+
+### 2. Multi-Modal Isochrone & Transport Analysis
+* **Temporal Reach Windows**: Models reachable perimeters for discrete travel windows (15, 30, 45, 60+ min) corresponding to critical judicial timelines.
+* **Multi-Modal Speeds**: Supports distinct profiles (pedestrian, scooter/moped, passenger vehicle, off-road).
+* **CARTO Basemaps Integration**: Secure raster dark-matter tile rendering via customizable API key (`NEXT_PUBLIC_CARTO_API_KEY`).
+
+### 3. Chronological Itinerary & Route Reconstruction
+* **Step-by-Step Waypoint Builder**: Sequential reconstruction starting from primary anchors (Calle León XIII) through consecutive witness and suspect transit points.
+* **Final Search Radius Projection**: Dynamically computes terminal search perimeters from end-of-route coordinates based on residual departure windows.
+
+### 4. Telecom BTS & Spatio-Temporal Coherence Engine
+* **Cell Tower (BTS) Overlay**: Visualizes cellular base station sectors, azimuths, and radiation envelopes across Seville and metropolitan surroundings.
+* **Mobile CDR / Ping Tracking**: Maps historical call detail records (CDRs) and data sessions against chronological suspect claims.
+* **Gamified Coherence Validation Panel**: Evaluates each declared timeline version against antenna physics and travel speeds, calculating a mathematical coherence and plausibility score.
+
+### 5. Monte Carlo Stochastic Spatial Simulation
+* **Particle Cloud Modeling**: Simulates thousands of stochastic travel paths factoring in speed variations, detour probabilities, and navigational uncertainty.
+* **Confidence Perimeter Rings**: Computes **P50**, **P75**, and **P90** percentile confidence hulls to define prioritized forensic search perimeters.
+
+### 6. Swiss-Minimalist Forensic UI
+* **High-Density Data Layout**: Inspired by Swiss graphic design principles—clean typographic hierarchy, muted slate backgrounds, high-contrast neon forensic indicators, and modal settings.
+* **Dual-Hypothesis Comparison**: Side-by-side split screen mode to visually contrast competing judicial theories simultaneously.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Framework**: [Next.js](https://nextjs.org/) (App Router, React 19)
+* **Language**: [TypeScript](https://www.typescriptlang.org/)
+* **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+* **Mapping & GIS**: [Leaflet](https://leafletjs.com/), [React-Leaflet](https://react-leaflet.js.org/), [Turf.js](https://turfjs.org/), [CARTO Basemaps](https://carto.com/basemaps/)
+* **Styling**: [Tailwind CSS](https://tailwindcss.com/), Lucide Icons
+* **Data Layer / ORM**: [Prisma](https://www.prisma.io/) (SQLite schema for case persistence)
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/rogergarciapages/bodyhunter.git
+cd bodyhunter
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment configuration
+Create a `.env.local` file from the provided template:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add your CARTO Basemaps API key:
+```env
+NEXT_PUBLIC_CARTO_API_KEY=your_carto_api_key_here
+```
+*(You can obtain a free non-commercial basemap key from [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/))*
 
-## Learn More
+### 4. Run the development server
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚖️ Ethical Notice & Scope
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This application is developed strictly for educational, academic, and research purposes in the fields of forensic criminology, spatial analysis, and geographic information systems (GIS). All baseline scenarios use publicly documented judicial rulings and open trial testimonies.
